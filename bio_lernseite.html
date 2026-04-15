@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioLab – Dein Biologielernraum</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161922;
+    --surface2: #1e2330;
+    --border: #2a3040;
+    --text: #e8eaf2;
+    --muted: #7a849a;
+    --dna: #4ade80;
+    --rna: #fb923c;
+    --enzyme: #a78bfa;
+    --photo: #38bdf8;
+    --accent: #f472b6;
+    --yellow: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 50%, rgba(74,222,128,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 30%, rgba(56,189,248,.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 60% 80%, rgba(167,139,250,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .dna-strand {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 100%;
+    opacity: .15;
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    color: var(--dna);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+    animation: fadeUp .8s .15s ease both;
+  }
+  .hero-title span { color: var(--dna); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    animation: fadeUp .8s .3s ease both;
+    line-height: 1.7;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: center;
+    animation: fadeUp .8s .45s ease both;
+  }
+  .pill {
+    padding: .6rem 1.4rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: all .25s;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .pill:hover { border-color: currentColor; transform: translateY(-2px); }
+  .pill.dna { color: var(--dna); }
+  .pill.rna { color: var(--rna); }
+  .pill.enz { color: var(--enzyme); }
+  .pill.photo { color: var(--photo); }
+  .pill.stoff { color: var(--yellow); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .section-intro {
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all .3s;
+  }
+  .card:hover {
+    border-color: var(--border);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.4);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ── DNA SECTION ── */
+  #dna .section-tag { color: var(--dna); }
+  .dna-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width:600px){ .dna-visual { grid-template-columns: 1fr; } }
+  .nucleotide-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .nucleotide-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-radius: 0 12px 0 60px;
+    opacity: .15;
+  }
+  .nc-A::before { background: #f87171; }
+  .nc-T::before { background: #4ade80; }
+  .nc-G::before { background: #a78bfa; }
+  .nc-C::before { background: #38bdf8; }
+  .nc-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+  }
+  .nc-A .nc-label { color: #f87171; }
+  .nc-T .nc-label { color: #4ade80; }
+  .nc-G .nc-label { color: #a78bfa; }
+  .nc-C .nc-label { color: #38bdf8; }
+  .nc-name { font-size: .85rem; color: var(--muted); margin-bottom: .75rem; }
+  .nc-partner {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--surface);
+    border-radius: 100px;
+    padding: .3rem .8rem;
+    font-size: .8rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .hbond-count {
+    background: var(--border);
+    border-radius: 100px;
+    padding: .1rem .5rem;
+    font-size: .7rem;
+    color: var(--muted);
+  }
+  .dna-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .fact-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+  }
+  .fact-badge strong {
+    display: block;
+    color: var(--dna);
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    margin-bottom: .3rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  /* ── DNA vs RNA ── */
+  #compare .section-tag { color: var(--rna); }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+  .compare-table th {
+    padding: .75rem 1.25rem;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table th:nth-child(2) { color: var(--dna); }
+  .compare-table th:nth-child(3) { color: var(--rna); }
+  .compare-table td {
+    padding: .75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: var(--surface2); }
+  .compare-table .row-label {
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .tag-dna {
+    display: inline-block;
+    background: rgba(74,222,128,.15);
+    color: var(--dna);
+    border-radius: 6px;
+    padding: .2rem .6rem;
+    font-size: .8rem;
+    margin: .1rem;
+  }
+  .tag-rna {
+    display: inline-block;
+    background: rgba(251,146,60,.15);
+    color: var(--rna);
+    border-radius: 6px;
+    padding: .2rem .6rem;
+    font-size: .8rem;
+    margin: .1rem;
+  }
+
+  /* ── PROTEINBIOSYNTHESE STORY ── */
+  #protein .section-tag { color: var(--rna); }
+  .story-steps {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .story-steps::before {
+    content: '';
+    position: absolute;
+    left: .9rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--dna), var(--rna), var(--enzyme));
+  }
+  .story-step {
+    position: relative;
+    margin-bottom: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+  }
+  .story-step::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -2.5rem;
+    top: 1.25rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    z-index: 2;
+  }
+  .step-emoji { font-size: 1.5rem; margin-bottom: .5rem; }
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    margin-bottom: .5rem;
+  }
+  .step-desc { color: var(--muted); line-height: 1.75; font-size: .9rem; }
+  .step-analogy {
+    margin-top: 1rem;
+    padding: .75rem 1rem;
+    background: var(--surface2);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    font-size: .85rem;
+    color: var(--yellow);
+  }
+  .step-analogy span { color: var(--text); }
+
+  /* ── TRANSLATION DETAIL ── */
+  .translation-stages {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  @media(max-width:700px){ .translation-stages { grid-template-columns: 1fr; } }
+  .stage-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .stage-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .stage-body { font-size: .85rem; line-height: 1.7; color: var(--muted); }
+  .stage-body b { color: var(--text); }
+  .ribosom-sites {
+    display: flex;
+    gap: .5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-badge {
+    padding: .3rem .75rem;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .site-A { background: rgba(248,113,113,.2); color: #f87171; }
+  .site-P { background: rgba(74,222,128,.2); color: var(--dna); }
+  .site-E { background: rgba(167,139,250,.2); color: var(--enzyme); }
+
+  /* ── GENETIC CODE QUIZ ── */
+  #codon .section-tag { color: var(--enzyme); }
+  .codon-trainer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .codon-display {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .codon-box {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all .3s;
+  }
+  .codon-box.A { border-color: #f87171; color: #f87171; background: rgba(248,113,113,.1); }
+  .codon-box.U { border-color: var(--rna); color: var(--rna); background: rgba(251,146,60,.1); }
+  .codon-box.G { border-color: var(--enzyme); color: var(--enzyme); background: rgba(167,139,250,.1); }
+  .codon-box.C { border-color: var(--photo); color: var(--photo); background: rgba(56,189,248,.1); }
+  .codon-result {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .aa-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .5rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .85rem;
+    transition: all .4s;
+  }
+  .aa-badge.correct { border-color: var(--dna); color: var(--dna); background: rgba(74,222,128,.1); }
+  .aa-badge.wrong { border-color: var(--red); color: var(--red); background: rgba(248,113,113,.1); }
+  .quiz-btn {
+    padding: .6rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: all .2s;
+  }
+  .quiz-btn:hover { border-color: var(--enzyme); color: var(--enzyme); }
+  .quiz-btn.primary {
+    background: var(--enzyme);
+    color: #0d0f14;
+    border-color: var(--enzyme);
+    font-weight: 700;
+  }
+  .quiz-btn.primary:hover { opacity: .85; }
+  .answer-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+  .score-fill {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .score-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--dna), var(--photo));
+    border-radius: 100px;
+    transition: width .5s ease;
+  }
+
+  /* ── ENZYMES ── */
+  #enzyme .section-tag { color: var(--enzyme); }
+  .enzyme-demo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  .tabs {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: .5rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: all .2s;
+  }
+  .tab.active {
+    background: var(--enzyme);
+    color: #0d0f14;
+    border-color: var(--enzyme);
+    font-weight: 700;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .inhibition-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media(max-width:600px){ .inhibition-compare { grid-template-columns: 1fr; } }
+  .inh-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .inh-card.kompetitiv { border-color: rgba(251,146,60,.4); background: rgba(251,146,60,.05); }
+  .inh-card.nichtkompetitiv { border-color: rgba(167,139,250,.4); background: rgba(167,139,250,.05); }
+  .inh-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .inh-card.kompetitiv .inh-title { color: var(--rna); }
+  .inh-card.nichtkompetitiv .inh-title { color: var(--enzyme); }
+  .inh-list { list-style: none; }
+  .inh-list li {
+    padding: .4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+    color: var(--muted);
+    display: flex;
+    gap: .5rem;
+  }
+  .inh-list li:last-child { border-bottom: none; }
+  .inh-list li::before { content: '→'; flex-shrink: 0; opacity: .4; }
+  .inh-list li b { color: var(--text); }
+  .enzyme-svg-wrap { margin: 1.5rem 0; }
+  /* pH chart */
+  .ph-chart {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+  .ph-enzyme {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .75rem;
+    font-size: .85rem;
+  }
+  .ph-label { width: 80px; color: var(--muted); font-size: .8rem; }
+  .ph-bar-wrap { flex: 1; height: 20px; background: var(--surface); border-radius: 100px; overflow: visible; position: relative; }
+  .ph-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    padding: 0 .5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    font-weight: 700;
+    color: #0d0f14;
+    white-space: nowrap;
+  }
+  .ph-axis {
+    display: flex;
+    padding-left: 80px;
+    gap: 0;
+    margin-top: .5rem;
+  }
+  .ph-tick {
+    flex: 1;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: .6rem;
+    color: var(--muted);
+  }
+
+  /* ── FOTOSYNTHESE ── */
+  #foto .section-tag { color: var(--photo); }
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--photo);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .9rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    line-height: 2;
+  }
+  .formula-box .arrow { color: var(--photo); }
+  .formula-box .highlight { color: var(--dna); }
+  .foto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  @media(max-width:650px){ .foto-grid { grid-template-columns: 1fr; } }
+  .foto-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .foto-card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--photo);
+    margin-bottom: .75rem;
+  }
+  .foto-card ul { padding-left: 1.25rem; }
+  .foto-card li { margin-bottom: .4rem; font-size: .88rem; color: var(--muted); line-height: 1.6; }
+  .foto-card li b { color: var(--text); }
+  .farbstoff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+    margin-top: 1rem;
+  }
+  .farbstoff-table th {
+    text-align: left;
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .75rem;
+    text-transform: uppercase;
+  }
+  .farbstoff-table td {
+    padding: .5rem .75rem;
+    border-bottom: 1px solid rgba(42,48,64,.5);
+    color: var(--muted);
+  }
+  .farbstoff-table td:first-child { color: var(--text); font-weight: 500; }
+  .farbstoff-table tr:hover td { background: var(--surface2); }
+
+  /* ── STOFFWECHSEL ── */
+  #stoff .section-tag { color: var(--yellow); }
+  .stoff-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width:600px){ .stoff-overview { grid-template-columns: 1fr; } }
+  .stoff-card {
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .stoff-card.assim { border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.05); }
+  .stoff-card.dissim { border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.05); }
+  .stoff-card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .25rem;
+  }
+  .stoff-card.assim .stoff-card-title { color: var(--dna); }
+  .stoff-card.dissim .stoff-card-title { color: var(--red); }
+  .stoff-type {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .stoff-card p { font-size: .85rem; line-height: 1.7; color: var(--muted); }
+  .stoff-card p b { color: var(--text); }
+
+  /* ── MEMCAT ── */
+  #memcat .section-tag { color: var(--accent); }
+  .memcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 1rem;
+  }
+  .memcard {
+    perspective: 800px;
+    height: 160px;
+    cursor: pointer;
+  }
+  .memcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s ease;
+    border-radius: 12px;
+  }
+  .memcard:hover .memcard-inner,
+  .memcard.flipped .memcard-inner {
+    transform: rotateY(180deg);
+  }
+  .memcard-front, .memcard-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .memcard-front {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .memcard-back {
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    transform: rotateY(180deg);
+  }
+  .memcard-q {
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+  }
+  .memcard-hint {
+    font-size: .72rem;
+    color: var(--muted);
+  }
+  .memcard-a {
+    font-size: .82rem;
+    color: var(--accent);
+    line-height: 1.55;
+  }
+
+  /* ── MINI-QUIZ ── */
+  #quiz .section-tag { color: var(--yellow); }
+  .quiz-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .quiz-progress {
+    display: flex;
+    gap: .4rem;
+    margin-bottom: 2rem;
+  }
+  .qp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 100px;
+    background: var(--border);
+    transition: all .3s;
+  }
+  .qp-dot.done { background: var(--dna); }
+  .qp-dot.current { background: var(--yellow); width: 24px; }
+  .qp-dot.wrong { background: var(--red); }
+  .quiz-question {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+  .quiz-options {
+    display: grid;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-option {
+    padding: .9rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: .9rem;
+    text-align: left;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-option:hover { border-color: var(--yellow); }
+  .quiz-option.correct { border-color: var(--dna); background: rgba(74,222,128,.1); color: var(--dna); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(248,113,113,.1); color: var(--red); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback {
+    min-height: 2.5rem;
+    font-size: .88rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .quiz-result {
+    text-align: center;
+    padding: 2rem;
+  }
+  .quiz-result .big-score {
+    font-family: 'Fraunces', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .8rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── UTIL ── */
+  .flex { display: flex; }
+  .gap-sm { gap: .5rem; }
+  .mt-1 { margin-top: 1rem; }
+  .mt-2 { margin-top: 2rem; }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+  .highlight-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .highlight-box b { color: var(--text); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: .75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,15,20,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dna);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: .82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--text); }
+  @media(max-width:650px){
+    .nav-links { display: none; }
+  }
+
+  .page-start { padding-top: 5rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">🧬 BioLab</a>
+  <ul class="nav-links">
+    <li><a href="#dna">DNA</a></li>
+    <li><a href="#compare">DNA/RNA</a></li>
+    <li><a href="#protein">Protein</a></li>
+    <li><a href="#codon">Codons</a></li>
+    <li><a href="#enzyme">Enzyme</a></li>
+    <li><a href="#foto">Fotosynthese</a></li>
+    <li><a href="#stoff">Stoffwechsel</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-label">Biologie · Klausurvorbereitung</p>
+  <h1 class="hero-title">Bio<span>Lab</span></h1>
+  <p class="hero-sub">Kein stupides Auswendiglernen. Verstehe die Konzepte durch Analogien, interaktive Übungen und visuelle Erklärungen.</p>
+  <div class="nav-pills">
+    <a href="#dna" class="pill dna">🧬 DNA-Aufbau</a>
+    <a href="#compare" class="pill rna">⚖️ DNA vs. RNA</a>
+    <a href="#protein" class="pill rna">🏭 Proteinbiosynthese</a>
+    <a href="#codon" class="pill enz">🎯 Codon-Trainer</a>
+    <a href="#enzyme" class="pill enz">⚗️ Enzyme</a>
+    <a href="#foto" class="pill photo">☀️ Fotosynthese</a>
+    <a href="#stoff" class="pill stoff">⚡ Stoffwechsel</a>
+    <a href="#memcat" class="pill">🃏 Lernkarten</a>
+    <a href="#quiz" class="pill">❓ Klausur-Quiz</a>
+  </div>
+</div>
+
+<!-- ══════════════ DNA ══════════════ -->
+<section id="dna" class="page-start">
+  <p class="section-tag" style="color:var(--dna)">01 / DNA</p>
+  <h2 class="section-title">Die Desoxyribonukleinsäure</h2>
+  <p class="section-intro">DNA ist der Bauplan des Lebens – wie ein USB-Stick mit dem kompletten Betriebssystem einer Zelle. Grundbaustein: das <strong>Nukleotid</strong>.</p>
+
+  <div class="dna-visual">
+    <div class="nucleotide-card nc-A">
+      <div class="nc-label">A</div>
+      <div class="nc-name">Adenin – Purin</div>
+      <div class="nc-partner">
+        bindet an <strong style="color:#4ade80;margin-left:.3rem">T</strong>
+        <span class="hbond-count">2 H-Brücken</span>
+      </div>
+    </div>
+    <div class="nucleotide-card nc-T">
+      <div class="nc-label">T</div>
+      <div class="nc-name">Thymin – Pyrimidin</div>
+      <div class="nc-partner">
+        bindet an <strong style="color:#f87171;margin-left:.3rem">A</strong>
+        <span class="hbond-count">2 H-Brücken</span>
+      </div>
+    </div>
+    <div class="nucleotide-card nc-G">
+      <div class="nc-label">G</div>
+      <div class="nc-name">Guanin – Purin</div>
+      <div class="nc-partner">
+        bindet an <strong style="color:#38bdf8;margin-left:.3rem">C</strong>
+        <span class="hbond-count">3 H-Brücken</span>
+      </div>
+    </div>
+    <div class="nucleotide-card nc-C">
+      <div class="nc-label">C</div>
+      <div class="nc-name">Cytosin – Pyrimidin</div>
+      <div class="nc-partner">
+        bindet an <strong style="color:#a78bfa;margin-left:.3rem">G</strong>
+        <span class="hbond-count">3 H-Brücken</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dna-facts">
+    <div class="fact-badge">
+      <strong>Grundbaustein</strong>
+      Nukleotid = Phosphat + Desoxyribose + N-haltige Base
+    </div>
+    <div class="fact-badge">
+      <strong>Struktur</strong>
+      Doppelhelix (Korkenzieher-Form), 10 Basenpaare pro Windung
+    </div>
+    <div class="fact-badge">
+      <strong>Rückgrat</strong>
+      Phosphat + Zucker bilden den Außenrahmen → schützt die Basen innen
+    </div>
+    <div class="fact-badge">
+      <strong>Antipararell</strong>
+      Beide Stränge laufen gegenläufig: 5'→3' und 3'→5'
+    </div>
+    <div class="fact-badge">
+      <strong>Schlüssel-Schloss</strong>
+      N-haltige Basen passen nur zueinander (komplementär)
+    </div>
+    <div class="fact-badge">
+      <strong>Ort</strong>
+      Im Zellkern – sicher aufbewahrt wie ein Tresor
+    </div>
+  </div>
+
+  <div class="highlight-box mt-2">
+    🎯 <b>Eselsbrücke Basenpaarung:</b> <span style="color:var(--yellow)">"Affe trinkt Gerne Cola"</span> – A bindet T (2×), G bindet C (3×). Je mehr H-Brücken, desto stabiler die Bindung.
+  </div>
+</section>
+
+<!-- ══════════════ DNA vs RNA ══════════════ -->
+<section id="compare">
+  <p class="section-tag" style="color:var(--rna)">02 / DNA vs. RNA</p>
+  <h2 class="section-title">Der direkte Vergleich</h2>
+  <p class="section-intro">DNA ist der Tresor, RNA ist der Kurier. Hier die wichtigsten Unterschiede auf einen Blick.</p>
+
+  <div class="card">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Merkmal</th>
+          <th>🧬 DNA</th>
+          <th>🟠 RNA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Zucker</td>
+          <td><span class="tag-dna">Desoxyribose</span><br><small style="color:var(--muted);font-size:.75rem">fehlt eine OH-Gruppe</small></td>
+          <td><span class="tag-rna">Ribose</span><br><small style="color:var(--muted);font-size:.75rem">hat vollständige OH-Gruppe</small></td>
+        </tr>
+        <tr>
+          <td class="row-label">Basen</td>
+          <td><span class="tag-dna">A</span><span class="tag-dna">T</span><span class="tag-dna">G</span><span class="tag-dna">C</span></td>
+          <td><span class="tag-rna">A</span><span class="tag-rna">U</span><span class="tag-rna">G</span><span class="tag-rna">C</span><br><small style="color:var(--muted);font-size:.75rem">U statt T!</small></td>
+        </tr>
+        <tr>
+          <td class="row-label">Struktur</td>
+          <td>Doppelstrang (Doppelhelix)</td>
+          <td>Einzelstrang</td>
+        </tr>
+        <tr>
+          <td class="row-label">Funktion</td>
+          <td>Speichert alle Erbinformationen dauerhaft</td>
+          <td>Transportiert & setzt Infos um (Proteinbiosynthese)</td>
+        </tr>
+        <tr>
+          <td class="row-label">Ort</td>
+          <td>Hauptsächlich im Zellkern</td>
+          <td>Zellkern + Cytoplasma (Ribosom)</td>
+        </tr>
+        <tr>
+          <td class="row-label">Analogie</td>
+          <td>📦 Originaldokument im Tresor</td>
+          <td>📋 Fotokopie, die man mitnimmt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════ PROTEINBIOSYNTHESE ══════════════ -->
+<section id="protein">
+  <p class="section-tag" style="color:var(--rna)">03 / Proteinbiosynthese</p>
+  <h2 class="section-title">Vom Gen zum Protein</h2>
+  <p class="section-intro">Die Zelle baut Proteine in zwei großen Schritten. Stell dir vor: Die DNA ist ein streng gesichertes Rezeptbuch, das die Bibliothek nie verlassen darf.</p>
+
+  <div class="story-steps">
+    <div class="story-step" data-num="1">
+      <div class="step-emoji">📋</div>
+      <div class="step-title">Transkription – Die Kopie</div>
+      <div class="step-desc">
+        Im Zellkern liest die <strong>RNA-Polymerase</strong> den codogenen DNA-Strang und erstellt eine komplementäre mRNA-Kopie. Dabei öffnet das Enzym <strong>Helicase</strong> die Doppelhelix (Transkriptionsblase).<br><br>
+        <strong>Ablauf:</strong> Initiation (Polymerase bindet am Promotor/TATA-Box) → Elongation (mRNA wird in 5'→3' Richtung aufgebaut) → Termination (Polymerase löst sich am Terminator, mRNA wird freigesetzt).<br><br>
+        Die fertige mRNA verlässt den Zellkern durch Kernporen und wandert zum Ribosom.
+      </div>
+      <div class="step-analogy">💡 Analogie: <span>Die DNA ist ein Buch im Tresor. Die mRNA ist eine Fotokopie der Seite, die du brauchst – das Buch bleibt sicher drin.</span></div>
+    </div>
+
+    <div class="story-step" data-num="2">
+      <div class="step-emoji">🏭</div>
+      <div class="step-title">Translation – Die Fabrik</div>
+      <div class="step-desc">
+        Am Ribosom wird die mRNA in eine Aminosäurekette übersetzt. Das Ribosom besteht aus <strong>30S- und 50S-Untereinheit</strong> mit 3 tRNA-Bindungsstellen:
+      </div>
+      <div class="ribosom-sites mt-1">
+        <span class="site-badge site-A">A-Stelle: Ankunft</span>
+        <span class="site-badge site-P">P-Stelle: Peptidbindung</span>
+        <span class="site-badge site-E">E-Stelle: Exit</span>
+      </div>
+      <div class="translation-stages mt-2">
+        <div class="stage-card">
+          <div class="stage-title" style="color:var(--dna)">1. Initiation</div>
+          <div class="stage-body">
+            Ribosom bindet an mRNA. Erste tRNA (Anticodon <b>UAC</b>) dockt am Startcodon <b>AUG</b> an → trägt <b>Methionin</b>. 50S-Untereinheit schließt sich an.
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-title" style="color:var(--rna)">2. Elongation</div>
+          <div class="stage-body">
+            Neue beladene tRNA kommt an A-Stelle → Peptidbindung entsteht an P-Stelle → alte tRNA verlässt E-Stelle → Ribosom wandert ein Triplett weiter (5'→3'). Pro Schritt: <b>2 GTP</b>.
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-title" style="color:var(--enzyme)">3. Termination</div>
+          <div class="stage-body">
+            Stoppcodon in A-Stelle → keine tRNA passend → Terminationsfaktoren lösen Polypeptid → Ribosom zerfällt. Protein <b>faltet sich</b> zur funktionellen Form.
+          </div>
+        </div>
+      </div>
+      <div class="step-analogy">💡 Analogie: <span>Das Ribosom ist eine Fließbandfabrik. Die mRNA ist die Baupläne auf dem Band, tRNAs liefern die Bauteile (Aminosäuren), das Ribosom verschweißt alles zusammen.</span></div>
+    </div>
+
+    <div class="story-step" data-num="3">
+      <div class="step-emoji">🔁</div>
+      <div class="step-title">DNA-Replikation – semikonservativ</div>
+      <div class="step-desc">
+        Vor jeder Zellteilung wird die DNA kopiert. <strong>Meselson & Stahl Experiment:</strong> Bakterien wurden zunächst mit schwerem Stickstoff (¹⁵N) angezogen, dann in normales Medium (¹⁴N) überführt. Ergebnis: Nach 1. Teilung → nur halbschwere DNA (50% ¹⁵N + 50% ¹⁴N). Nach 2. Teilung → halb halbschwer, halb leicht.<br><br>
+        → Beweis für <strong>semikonservative Replikation</strong>: Jede neue DNA enthält einen alten und einen neuen Strang.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CODON TRAINER ══════════════ -->
+<section id="codon">
+  <p class="section-tag" style="color:var(--enzyme)">04 / Genetischer Code</p>
+  <h2 class="section-title">Codon-Trainer</h2>
+  <p class="section-intro">Immer 3 Nukleotide (Triplett) codieren eine Aminosäure. Teste dein Wissen! Leserichtung der mRNA: 5'→3'.</p>
+
+  <div class="card-grid" style="margin-bottom:2rem">
+    <div class="fact-badge">
+      <strong>Eindeutigkeit</strong>
+      Ein Triplett → immer dieselbe Aminosäure
+    </div>
+    <div class="fact-badge">
+      <strong>Degeneration</strong>
+      Eine AS kann von mehreren Tripletts codiert werden
+    </div>
+    <div class="fact-badge">
+      <strong>Kommafreiheit</strong>
+      Codons schließen ununterbrochen aneinander an
+    </div>
+    <div class="fact-badge">
+      <strong>Universalität</strong>
+      Gilt für ALLE Organismen der Erde
+    </div>
+    <div class="fact-badge">
+      <strong>Kein Überlapp</strong>
+      Jedes Nukleotid gehört nur zu einem Codon
+    </div>
+    <div class="fact-badge">
+      <strong>Startcodon</strong>
+      AUG = Methionin (immer der Beginn)
+    </div>
+  </div>
+
+  <div class="codon-trainer">
+    <h3 style="margin-bottom:.5rem;font-family:'Fraunces',serif">Welche Aminosäure codiert dieses mRNA-Codon?</h3>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.5rem">Klicke auf die richtige Antwort!</p>
+
+    <div class="codon-display" id="codonDisplay"></div>
+    <div class="codon-result">
+      <div style="font-size:.85rem;color:var(--muted)">→ Aminosäure:</div>
+      <div class="aa-badge" id="aaResult">?</div>
+    </div>
+    <div class="answer-options" id="answerOptions"></div>
+    <div id="codonFeedback" style="font-size:.85rem;color:var(--muted);min-height:1.5rem;margin-bottom:1rem"></div>
+    <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+      <button class="quiz-btn primary" onclick="nextCodon()" id="nextCodonBtn">Nächste Frage →</button>
+      <div class="score-bar" style="flex:1;min-width:150px">
+        <span id="codonScore">0/0</span>
+        <div class="score-fill"><div class="score-inner" id="codonScoreBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ENZYME ══════════════ -->
+<section id="enzyme">
+  <p class="section-tag" style="color:var(--enzyme)">05 / Enzyme</p>
+  <h2 class="section-title">Biologische Katalysatoren</h2>
+  <p class="section-intro">Enzyme sind Proteine, die chemische Reaktionen massiv beschleunigen – indem sie die Aktivierungsenergie senken. Ohne sie würde der Stoffwechsel ewig dauern.</p>
+
+  <div class="card-grid" style="margin-bottom:2rem">
+    <div class="fact-badge">
+      <strong>Aufbau</strong>
+      Proteinanteil + evtl. Coenzym (z.B. NAD, NADH, FAD) = Holoenzym
+    </div>
+    <div class="fact-badge">
+      <strong>Substratspezifisch</strong>
+      Schlüssel-Schloss-Prinzip: nur das passende Substrat bindet
+    </div>
+    <div class="fact-badge">
+      <strong>Wirkungsspezifisch</strong>
+      Jedes Enzym ist für eine bestimmte Reaktionsart zuständig
+    </div>
+    <div class="fact-badge">
+      <strong>Katalysator</strong>
+      Wird nicht verbraucht – kann nach der Reaktion wieder verwendet werden
+    </div>
+  </div>
+
+  <div class="enzyme-demo">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('temp')">🌡️ Temperatur</button>
+      <button class="tab" onclick="switchTab('ph')">⚗️ pH-Wert</button>
+      <button class="tab" onclick="switchTab('hemm')">🚫 Hemmung</button>
+      <button class="tab" onclick="switchTab('konz')">📊 Substratkonz.</button>
+    </div>
+
+    <!-- TEMPERATUR -->
+    <div class="tab-content active" id="tab-temp">
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem;line-height:1.7">
+        <b style="color:var(--text)">RGT-Regel:</b> Bei einer Temperaturerhöhung um 10 K verdoppelt sich die Reaktionsgeschwindigkeit. Über dem Optimum → <b style="color:var(--red)">Denaturierung</b>: Die Raumstruktur des Enzyms zerstört sich, das aktive Zentrum passt nicht mehr zum Substrat.
+      </p>
+      <div style="background:var(--surface2);border-radius:12px;padding:1.5rem">
+        <svg viewBox="0 0 500 200" style="width:100%;max-width:500px;display:block;margin:0 auto">
+          <defs>
+            <filter id="glow"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- axes -->
+          <line x1="40" y1="170" x2="460" y2="170" stroke="#2a3040" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="170" stroke="#2a3040" stroke-width="1"/>
+          <text x="250" y="195" text-anchor="middle" fill="#7a849a" font-size="11" font-family="Space Mono">Temperatur (°C)</text>
+          <text x="12" y="100" text-anchor="middle" fill="#7a849a" font-size="10" font-family="Space Mono" transform="rotate(-90,12,100)">RG</text>
+          <!-- x labels -->
+          <text x="40" y="185" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono">0</text>
+          <text x="120" y="185" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono">20</text>
+          <text x="200" y="185" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono">37</text>
+          <text x="280" y="185" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono">50</text>
+          <text x="360" y="185" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono">65</text>
+          <!-- Human enzyme curve (pink, optimum ~37°C = x≈200) -->
+          <path d="M40,165 C80,160 120,130 160,80 C180,55 200,35 220,45 C250,60 270,130 300,160 C330,170 380,170 460,170" fill="none" stroke="#f472b6" stroke-width="2.5" filter="url(#glow)"/>
+          <text x="155" y="30" fill="#f472b6" font-size="10" font-family="DM Sans">Mensch (~37°C)</text>
+          <!-- Thermophilic bacteria (teal, optimum ~65°C = x≈360) -->
+          <path d="M40,168 C120,165 200,160 260,140 C300,120 330,80 360,45 C380,30 400,45 430,120 C445,155 455,168 460,170" fill="none" stroke="#4ade80" stroke-width="2.5" filter="url(#glow)"/>
+          <text x="340" y="30" fill="#4ade80" font-size="10" font-family="DM Sans">Wärmebakt. (~65°C)</text>
+        </svg>
+        <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:.5rem">Beide Enzyme denaturieren bei zu hoher Temperatur – aber bei unterschiedlichen Optima</p>
+      </div>
+    </div>
+
+    <!-- PH -->
+    <div class="tab-content" id="tab-ph">
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem;line-height:1.7">
+        Jedes Enzym hat ein <b style="color:var(--text)">individuelles pH-Optimum</b> – je nach Wirkort. Extreme pH-Werte → Denaturierung.
+      </p>
+      <div class="ph-chart">
+        <div class="ph-enzyme">
+          <span class="ph-label">Amylase<br><small>(Mund)</small></span>
+          <div class="ph-bar-wrap">
+            <div class="ph-bar" style="left:calc(7/14*100% - 50px);width:100px;background:#38bdf8">pH 6–8 ✓</div>
+          </div>
+        </div>
+        <div class="ph-enzyme">
+          <span class="ph-label">Pepsin<br><small>(Magen)</small></span>
+          <div class="ph-bar-wrap">
+            <div class="ph-bar" style="left:calc(1.5/14*100%);width:60px;background:#f87171">pH 1–3 ✓</div>
+          </div>
+        </div>
+        <div class="ph-enzyme">
+          <span class="ph-label">Lipasen<br><small>(Darm)</small></span>
+          <div class="ph-bar-wrap">
+            <div class="ph-bar" style="left:calc(7/14*100% - 20px);width:120px;background:#a78bfa">pH 7–8 ✓</div>
+          </div>
+        </div>
+        <div class="ph-axis">
+          <div class="ph-tick">1</div><div class="ph-tick">2</div><div class="ph-tick">3</div>
+          <div class="ph-tick">4</div><div class="ph-tick">5</div><div class="ph-tick">6</div>
+          <div class="ph-tick">7</div><div class="ph-tick">8</div><div class="ph-tick">9</div>
+          <div class="ph-tick">10</div><div class="ph-tick">11</div><div class="ph-tick">12</div>
+          <div class="ph-tick">13</div><div class="ph-tick">14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEMMUNG -->
+    <div class="tab-content" id="tab-hemm">
+      <div class="inhibition-compare">
+        <div class="inh-card kompetitiv">
+          <div class="inh-title">Kompetitive Hemmung</div>
+          <ul class="inh-list">
+            <li>Hemmstoff <b>ähnelt dem Substrat</b></li>
+            <li>Konkurrenz um das <b>aktive Zentrum</b></li>
+            <li>Mehr Substrat → <b>Hemmung schwächer</b></li>
+            <li>Vmax bleibt gleich (erreichbar)</li>
+            <li>Km steigt (scheinbar)</li>
+          </ul>
+          <div class="highlight-box mt-1" style="border-color:rgba(251,146,60,.3)">
+            💡 Wie zwei Schlüssel, die dasselbe Schloss öffnen wollen – wer mehr ist, gewinnt.
+          </div>
+        </div>
+        <div class="inh-card nichtkompetitiv">
+          <div class="inh-title">Nichtkompetitive Hemmung</div>
+          <ul class="inh-list">
+            <li>Hemmstoff bindet an <b>anderer Stelle</b> (allosterisch)</li>
+            <li>Enzymstruktur <b>verändert sich</b></li>
+            <li>Mehr Substrat hilft <b>nicht</b></li>
+            <li>Vmax sinkt irreversibel</li>
+            <li>Km bleibt gleich</li>
+          </ul>
+          <div class="highlight-box mt-1" style="border-color:rgba(167,139,250,.3)">
+            💡 Wie jemand, der den Schlüssel verbiegt – egal wie viele Schlüssel du hast, keiner passt mehr.
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box mt-2">
+        <b>Irreversible Hemmung</b> (z.B. Schwermetallionen) → komplette Zerstörung, nicht rückgängig → Denaturierung
+      </div>
+    </div>
+
+    <!-- SUBSTRATKONZENTRATION -->
+    <div class="tab-content" id="tab-konz">
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem;line-height:1.7">
+        Mit steigender Substratkonzentration steigt die Reaktionsgeschwindigkeit – bis alle Enzymmoleküle gesättigt sind (<b style="color:var(--text)">Vmax</b>). Ab diesem Punkt bringt mehr Substrat nichts mehr.
+      </p>
+      <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;display:block;background:var(--surface2);border-radius:12px;padding:10px">
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#2a3040" stroke-width="1"/>
+        <line x1="40" y1="10" x2="40" y2="170" stroke="#2a3040" stroke-width="1"/>
+        <text x="210" y="195" text-anchor="middle" fill="#7a849a" font-size="10" font-family="Space Mono">[Substrat]</text>
+        <text x="12" y="100" text-anchor="middle" fill="#7a849a" font-size="9" font-family="Space Mono" transform="rotate(-90,12,100)">RG</text>
+        <!-- Curve -->
+        <path d="M40,168 C80,140 120,90 170,55 C220,30 280,22 380,18" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <!-- Vmax line -->
+        <line x1="40" y1="15" x2="380" y2="15" stroke="#7a849a" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="385" y="18" fill="#7a849a" font-size="9" font-family="Space Mono">Vmax</text>
+        <text x="250" y="40" fill="#38bdf8" font-size="10" font-family="DM Sans">Sättigung → alle Enzyme belegt</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOTOSYNTHESE ══════════════ -->
+<section id="foto">
+  <p class="section-tag" style="color:var(--photo)">06 / Fotosynthese</p>
+  <h2 class="section-title">Die Energie der Sonne</h2>
+  <p class="section-intro">Fotosynthese ist der einzige Prozess auf der Erde, bei dem Lichtenergie in chemische Energie umgewandelt wird. Ort: Chloroplasten in grünen Pflanzenteilen + Cyanobakterien.</p>
+
+  <div class="formula-box">
+    6 CO₂ + 12 H₂O <span class="arrow">─Licht→</span> <span class="highlight">C₆H₁₂O₆</span> + 6 O₂ + 6 H₂O<br>
+    <small style="color:var(--muted)">ΔH = +2822 kJ/mol → endotherm (Energie wird gespeichert)</small>
+  </div>
+
+  <div class="highlight-box">
+    🔬 <b>Hill-Reaktion / Herkunft des O₂:</b> Durch Isotopenmarkierung (¹⁸O) wurde bewiesen: <b>Der freigesetzte Sauerstoff stammt aus der H₂O-Spaltung</b>, nicht aus CO₂!
+  </div>
+
+  <div class="foto-grid">
+    <div class="foto-card">
+      <div class="foto-card-title">☀️ Bedeutung der Fotosynthese</div>
+      <ul>
+        <li><b>Einziger Prozess</b> der Licht→chemische Energie umwandelt</li>
+        <li>Produziert O₂ für die Atmosphäre</li>
+        <li>Basis aller Nahrungsketten (Biomasse)</li>
+        <li>Grundlage für Erdöl (abgest. Tiere) & Kohle (abgest. Pflanzen)</li>
+        <li>Sekundärprodukte: Farbstoffe, Öle, Giftstoffe, Drogen</li>
+      </ul>
+    </div>
+    <div class="foto-card">
+      <div class="foto-card-title">🌿 Engelmann-Versuch</div>
+      <ul>
+        <li>Prisma zerlegt weißes Licht auf Fadenalge</li>
+        <li>Sauerstoffliebende Bakterien im Wasser</li>
+        <li>Bakterien sammeln sich bei <b>rot & blau</b></li>
+        <li>Grünbereich: kaum Bakterien (keine Fotosynthese)</li>
+        <li><b>Schluss:</b> Nur rotes + blaues Licht ist photosynthetisch aktiv</li>
+      </ul>
+    </div>
+    <div class="foto-card" style="grid-column: span 2">
+      <div class="foto-card-title">🎨 Farbstoffe & Absorption</div>
+      <table class="farbstoff-table">
+        <thead>
+          <tr><th>Farbstoff</th><th>Absorption</th><th>Vorkommen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chlorophyll a ●</td><td>Rot (600–700 nm) & Blau (400–500 nm)</td><td>Grünalge</td></tr>
+          <tr><td>Chlorophyll b ●</td><td>Rot & Blau</td><td>Grünalge</td></tr>
+          <tr><td>Beta-Carotin</td><td>Blau bis grün (400–550 nm)</td><td>Grünalge</td></tr>
+          <tr><td>Xanthophylle</td><td>Blau bis grün (400–550 nm)</td><td>Grünalge</td></tr>
+          <tr><td>Phycoerythrin</td><td>Grün (550 nm) bis gelb (600 nm)</td><td>Grünalge, Cyanobakt.</td></tr>
+          <tr><td>Phycocyanin</td><td>Grün (550 nm) bis gelb (600 nm)</td><td>Grünalge, Cyanobakt.</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box mt-1">
+        💡 Chlorophyll absorbiert <b>Rot & Blau</b>, reflektiert Grün (daher sehen wir Pflanzen grün). Die <b>Lichtsammelfalle</b> leitet Lichtenergie zum Reaktionszentrum weiter.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STOFFWECHSEL ══════════════ -->
+<section id="stoff">
+  <p class="section-tag" style="color:var(--yellow)">07 / Stoffwechsel</p>
+  <h2 class="section-title">Assimilation & Dissimilation</h2>
+  <p class="section-intro">Der Stoffwechsel ist die Summe aller chemischen Prozesse in einer Zelle – aufbauend (Assimilation) und abbauend (Dissimilation).</p>
+
+  <div class="stoff-overview">
+    <div class="stoff-card assim">
+      <div class="stoff-card-title">Assimilation</div>
+      <div class="stoff-type">Stoffaufbau · endergonisch (Energie rein)</div>
+      <p>
+        <b>Autotroph:</b> Fotosynthese – aus körperfremden, energiearmen, anorganischen Stoffen wird energiereiche, organische Körpermasse.<br><br>
+        <b>Heterotroph:</b> z.B. Fleisch vom Rind → körpereigene Muskelmasse. Aus körperfremden, organischen, energiereichen Stoffen → körpereigen.
+      </p>
+    </div>
+    <div class="stoff-card dissim">
+      <div class="stoff-card-title">Dissimilation</div>
+      <div class="stoff-type">Stoffabbau · exergonisch (Energie raus)</div>
+      <p>
+        <b>Atmung (aerob):</b> C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. Vollständiger Abbau mit Sauerstoff → maximale Energieausbeute.<br><br>
+        <b>Gärung (anaerob):</b> Unvollständiger Abbau, meist ohne Sauerstoff → noch energiereiche Abfallstoffe (z.B. Ethanol, Lactat).
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fraunces',serif;margin-bottom:1rem">Proteinstruktur – vom Polypeptid zum Protein</h3>
+    <div class="card-grid">
+      <div class="fact-badge">
+        <strong>Primärstruktur</strong>
+        Lineare Abfolge der Aminosäuren (AS-Kette)
+      </div>
+      <div class="fact-badge">
+        <strong>Sekundärstruktur</strong>
+        α-Helix oder β-Faltblatt durch H-Brücken
+      </div>
+      <div class="fact-badge">
+        <strong>Tertiärstruktur</strong>
+        3D-Faltung durch nicht-kovalente Bindungen (van-der-Waals, H-Brücken)
+      </div>
+      <div class="fact-badge">
+        <strong>Quartärstruktur</strong>
+        Mehrere AS-Ketten zusammengefügt → fertiges Protein
+      </div>
+    </div>
+    <div class="highlight-box mt-2">
+      🎯 <b>Grundbaustein Aminosäure</b> = Aminogruppe (-NH₂) + Carboxylgruppe (-COOH) + Rest (R). Zwei AS verbinden sich durch <b>Peptidbindung</b> (Kondensation → H₂O wird freigesetzt).
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LERNKARTEN ══════════════ -->
+<section id="memcat">
+  <p class="section-tag" style="color:var(--accent)">08 / Lernkarten</p>
+  <h2 class="section-title">Klick-Karten</h2>
+  <p class="section-intro">Hover oder klick auf eine Karte, um die Antwort zu sehen. Perfekt für schnelle Wiederholung!</p>
+
+  <div class="memcard-grid" id="memcardGrid"></div>
+</section>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<section id="quiz">
+  <p class="section-tag" style="color:var(--yellow)">09 / Klausur-Quiz</p>
+  <h2 class="section-title">Test dich selbst</h2>
+  <p class="section-intro">10 Fragen aus allen Themenbereichen. Wie gut bist du vorbereitet?</p>
+
+  <div class="quiz-container">
+    <div id="quizBody"></div>
+  </div>
+</section>
+
+<footer>
+  <p>BioLab · Klausurvorbereitung · Alle Inhalte basieren auf deinen Unterrichtsmaterialien</p>
+  <p style="margin-top:.5rem;font-size:.7rem">Viel Erfolg bei der Klausur! 🧬</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+// CODON TRAINER
+// ══════════════════════════════════════════════
+const codonTable = {
+  'AUG': 'Methionin (Start)', 'UUU': 'Phenylalanin', 'UUC': 'Phenylalanin',
+  'UUA': 'Leucin', 'UUG': 'Leucin', 'CUU': 'Leucin', 'CUA': 'Leucin',
+  'AUU': 'Isoleucin', 'AUC': 'Isoleucin', 'GUU': 'Valin', 'GUG': 'Valin',
+  'UCU': 'Serin', 'UCC': 'Serin', 'CCU': 'Prolin', 'CCC': 'Prolin',
+  'ACU': 'Threonin', 'ACC': 'Threonin', 'GCU': 'Alanin', 'GCC': 'Alanin',
+  'UAU': 'Tyrosin', 'UAC': 'Tyrosin', 'CAU': 'Histidin', 'CAC': 'Histidin',
+  'CAA': 'Glutamin', 'CAG': 'Glutamin', 'AAU': 'Asparagin', 'AAC': 'Asparagin',
+  'AAA': 'Lysin', 'AAG': 'Lysin', 'GAU': 'Aspartat', 'GAC': 'Aspartat',
+  'GAA': 'Glutamat', 'GAG': 'Glutamat', 'UGU': 'Cystein', 'UGC': 'Cystein',
+  'UGG': 'Tryptophan', 'CGU': 'Arginin', 'CGC': 'Arginin', 'GGU': 'Glycin',
+  'GGC': 'Glycin', 'GGA': 'Glycin', 'GGG': 'Glycin',
+  'UAA': 'STOP', 'UAG': 'STOP', 'UGA': 'STOP'
+};
+
+const codonKeys = Object.keys(codonTable).filter(k => codonTable[k] !== 'STOP');
+let codonCorrect = 0, codonTotal = 0, currentCodon = '', answered = false;
+
+function renderCodon(codon) {
+  const display = document.getElementById('codonDisplay');
+  display.innerHTML = codon.split('').map(b =>
+    `<div class="codon-box ${b}">${b}</div>`
+  ).join('');
+}
+
+function getWrongAnswers(correct, n=3) {
+  const all = [...new Set(Object.values(codonTable).filter(v => v !== 'STOP' && v !== correct))];
+  const shuffled = all.sort(() => Math.random() - .5);
+  return shuffled.slice(0, n);
+}
+
+function nextCodon() {
+  answered = false;
+  document.getElementById('codonFeedback').textContent = '';
+  document.getElementById('aaResult').textContent = '?';
+  document.getElementById('aaResult').className = 'aa-badge';
+
+  currentCodon = codonKeys[Math.floor(Math.random() * codonKeys.length)];
+  renderCodon(currentCodon);
+
+  const correct = codonTable[currentCodon];
+  const options = [correct, ...getWrongAnswers(correct)].sort(() => Math.random() - .5);
+  const container = document.getElementById('answerOptions');
+  container.innerHTML = options.map(o =>
+    `<button class="quiz-btn" onclick="checkCodon('${o}','${correct}')">${o}</button>`
+  ).join('');
+}
+
+function checkCodon(chosen, correct) {
+  if (answered) return;
+  answered = true;
+  codonTotal++;
+  const result = document.getElementById('aaResult');
+  const feedback = document.getElementById('codonFeedback');
+
+  document.querySelectorAll('#answerOptions .quiz-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.style.borderColor = 'var(--dna)';
+    if (b.textContent === chosen && chosen !== correct) b.style.borderColor = 'var(--red)';
+  });
+
+  if (chosen === correct) {
+    codonCorrect++;
+    result.textContent = correct;
+    result.className = 'aa-badge correct';
+    feedback.textContent = '✓ Richtig! ' + currentCodon + ' → ' + correct;
+    feedback.style.color = 'var(--dna)';
+  } else {
+    result.textContent = correct;
+    result.className = 'aa-badge wrong';
+    feedback.textContent = '✗ ' + currentCodon + ' codiert ' + correct + ', nicht ' + chosen;
+    feedback.style.color = 'var(--red)';
+  }
+
+  const pct = codonTotal > 0 ? Math.round(codonCorrect/codonTotal*100) : 0;
+  document.getElementById('codonScore').textContent = codonCorrect + '/' + codonTotal;
+  document.getElementById('codonScoreBar').style.width = pct + '%';
+}
+
+nextCodon();
+
+// ══════════════════════════════════════════════
+// LERNKARTEN
+// ══════════════════════════════════════════════
+const cards = [
+  { q: 'Was ist ein Nukleotid?', a: 'Phosphat + Zucker (Desoxyribose) + N-haltige Base' },
+  { q: 'Welche Basen paaren sich in der DNA?', a: 'A–T (2 H-Brücken), G–C (3 H-Brücken)' },
+  { q: 'Was ist der Unterschied DNA vs. RNA?', a: 'DNA: Desoxyribose, T, Doppelstrang\nRNA: Ribose, U, Einzelstrang' },
+  { q: 'Was macht RNA-Polymerase?', a: 'Liest codogenen DNA-Strang → baut mRNA in 5\'→3\' Richtung' },
+  { q: 'Was ist ein Codon?', a: '3 Nukleotide (Triplett) auf der mRNA, die eine Aminosäure codieren' },
+  { q: 'Startcodon & was es codiert?', a: 'AUG → Methionin (immer der Beginn der Translation)' },
+  { q: 'A/P/E-Stelle am Ribosom?', a: 'A=Ankunft neue tRNA, P=Peptidbindung, E=Exit (leere tRNA)' },
+  { q: 'Kompetitive vs. Nicht-kompetitive Hemmung?', a: 'Kompetitiv: Hemmstoff konkurriert um aktives Zentrum, aufhebbar.\nNichtkompetitiv: bindet woanders, Vmax sinkt, nicht aufhebbar' },
+  { q: 'RGT-Regel?', a: 'Reaktionsgeschwindigkeits-Temperatur-Regel: +10K → doppelte Reaktionsgeschwindigkeit' },
+  { q: 'Woher kommt der O₂ bei der Fotosynthese?', a: 'Aus der Wasserspaltung (H₂O), nicht aus CO₂! – bewiesen durch ¹⁸O-Isotope' },
+  { q: 'Assimilation vs. Dissimilation?', a: 'Assimilation = Aufbau (endergonisch)\nDissimilation = Abbau (exergonisch)' },
+  { q: 'Semikonservative Replikation?', a: 'Jeder neue DNA-Strang enthält einen alten + einen neuen Strang (Meselson & Stahl)' },
+  { q: 'Universalität des genetischen Codes?', a: 'Derselbe genetische Code gilt für ALLE Organismen der Erde' },
+  { q: 'Was ist Denaturierung?', a: 'Zerstörung der Raumstruktur eines Proteins/Enzyms durch Hitze oder extremen pH → Funktion verloren' },
+  { q: 'Welche Farben absorbiert Chlorophyll?', a: 'Rot (600–700 nm) und Blau (400–500 nm). Grün wird reflektiert!' },
+];
+
+const grid = document.getElementById('memcardGrid');
+cards.forEach(c => {
+  const mc = document.createElement('div');
+  mc.className = 'memcard';
+  mc.innerHTML = `
+    <div class="memcard-inner">
+      <div class="memcard-front">
+        <div class="memcard-q">${c.q}</div>
+        <div class="memcard-hint">hover / klick für Antwort</div>
+      </div>
+      <div class="memcard-back">
+        <div class="memcard-a">${c.a.replace(/\n/g,'<br>')}</div>
+      </div>
+    </div>`;
+  mc.addEventListener('click', () => mc.classList.toggle('flipped'));
+  grid.appendChild(mc);
+});
+
+// ══════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════
+const questions = [
+  { q: 'Welche Basenpaare verbindet die DNA mit 3 Wasserstoffbrücken?', options: ['A–T', 'G–C', 'A–U', 'G–T'], correct: 1, explain: 'G und C bilden 3 H-Brücken. A–T bildet nur 2. G–C ist daher stabiler.' },
+  { q: 'Was ist der Grundbaustein der DNA?', options: ['Aminosäure', 'Nukleotid', 'Ribose', 'Peptid'], correct: 1, explain: 'Das Nukleotid besteht aus Phosphat, Desoxyribose und einer N-haltigen Base.' },
+  { q: 'Welches Enzym öffnet die DNA-Doppelhelix bei der Transkription?', options: ['RNA-Polymerase', 'Helicase', 'Ligase', 'Ribosom'], correct: 1, explain: 'Helicase löst die Wasserstoffbrücken → öffnet die Transkriptionsblase.' },
+  { q: 'Was unterscheidet RNA von DNA bei den Basen?', options: ['A statt G', 'U statt T', 'C statt G', 'T statt A'], correct: 1, explain: 'RNA hat Uracil (U) statt Thymin (T). Alle anderen Basen sind gleich.' },
+  { q: 'Das Startcodon der Translation lautet:', options: ['UAA', 'UGA', 'AUG', 'GGG'], correct: 2, explain: 'AUG codiert Methionin und startet immer die Translation.' },
+  { q: 'Was passiert bei nichtkompetitiver Enzymhemmung?', options: ['Hemmstoff konkurriert mit Substrat ums aktive Zentrum', 'Hemmstoff bindet woanders, Vmax sinkt', 'Mehr Substrat hebt die Hemmung auf', 'Das Enzym wird aktiviert'], correct: 1, explain: 'Nicht-kompetitiv: Hemmstoff bindet allosterisch, verändert die Struktur, Vmax sinkt, mehr Substrat hilft nicht.' },
+  { q: 'Woher stammt der Sauerstoff bei der Fotosynthese?', options: ['Aus CO₂', 'Aus der Glukose', 'Aus der H₂O-Spaltung', 'Aus der Luft direkt'], correct: 2, explain: 'Hill-Reaktion / ¹⁸O-Isotopexperiment: O₂ kommt aus Wasser, nicht CO₂.' },
+  { q: 'Was bedeutet "semikonservative Replikation"?', options: ['Beide Stränge werden neu gebaut', 'Jeder neue Strang enthält 1 alten + 1 neuen Strang', 'Nur ein Strang wird kopiert', 'Die DNA wird halbiert'], correct: 1, explain: 'Bewiesen durch Meselson & Stahl: Nach 1. Teilung → nur halbschwere DNA.' },
+  { q: 'Welche Farben des Lichts werden von Chlorophyll für die Fotosynthese genutzt?', options: ['Grün & Gelb', 'Rot & Blau', 'Blau & Grün', 'Alle Farben gleich'], correct: 1, explain: 'Engelmann-Versuch: Bakterien sammeln sich bei Rot & Blau → dort findet Fotosynthese statt.' },
+  { q: 'Was ist Dissimilation?', options: ['Aufbau von Stoffen unter Energieverbrauch', 'Abbau von Stoffen unter Energiefreisetzung', 'Umwandlung von Licht in Wärme', 'Synthese von Proteinen'], correct: 1, explain: 'Dissimilation = exergonischer Stoffabbau (z.B. Zellatmung, Gärung). Energie wird freigesetzt.' },
+];
+
+let qIdx = 0, qCorrect = 0, qAnswered = false;
+
+function renderQuiz() {
+  const body = document.getElementById('quizBody');
+  if (qIdx >= questions.length) {
+    const pct = Math.round(qCorrect / questions.length * 100);
+    let emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+    body.innerHTML = `
+      <div class="quiz-result">
+        <div class="big-score">${emoji}</div>
+        <div style="font-family:'Fraunces',serif;font-size:2rem;margin-bottom:.5rem">${qCorrect}/${questions.length} richtig</div>
+        <div style="color:var(--muted);margin-bottom:2rem">${pct}% – ${pct>=80?'Klausur wird laufen!':pct>=60?'Noch ein bisschen üben!':'Die Lernkarten nochmal anschauen!'}</div>
+        <button class="quiz-btn primary" onclick="restartQuiz()">Nochmal versuchen →</button>
+      </div>`;
+    return;
+  }
+
+  const q = questions[qIdx];
+  const dots = questions.map((_, i) => {
+    let cls = 'qp-dot';
+    if (i < qIdx) cls += ' done';
+    else if (i === qIdx) cls += ' current';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="quiz-progress">${dots}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options" id="qOptions">
+      ${q.options.map((o,i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-btn primary" id="qNext" onclick="nextQuestion()" style="display:none">Weiter →</button>`;
+  qAnswered = false;
+}
+
+function answerQuiz(idx) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === idx && idx !== q.correct) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('qFeedback');
+  if (idx === q.correct) {
+    qCorrect++;
+    fb.innerHTML = `<span style="color:var(--dna)">✓ Richtig!</span> ${q.explain}`;
+  } else {
+    fb.innerHTML = `<span style="color:var(--red)">✗ Nicht ganz.</span> ${q.explain}`;
+  }
+  document.getElementById('qNext').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  qIdx++;
+  renderQuiz();
+}
+
+function restartQuiz() {
+  qIdx = 0; qCorrect = 0;
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
